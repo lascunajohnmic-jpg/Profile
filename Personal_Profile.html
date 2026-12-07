@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Player 1: John Michael A. Lascuña</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+	<style>
+		/* Change a color here and it updates the whole page. */
+		:root {
+			--bg: #e9e4ff;
+			--ink: #1a1033;
+			--card: #ffffff;
+			--yellow: #ffd23f;
+			--pink: #ff5d8f;
+			--mint: #3ddc97;
+			--blue: #3a86ff;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--ink);
+			font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+			font-size: 1.1rem;
+			line-height: 1.6;
+		}
+
+		main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+		h1, h2 { font-family: "Fredoka", "Segoe UI", Arial, sans-serif; margin: 0; line-height: 1.1; }
+		h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); }
+		h2 { font-size: 1.6rem; margin-bottom: 0.9rem; }
+
+		a { color: var(--ink); font-weight: 700; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+		a:hover { background: var(--yellow); }
+		a:focus-visible, button:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+
+		/* Sticker-style boxes: thick outline + hard shadow */
+		.box {
+			background: var(--card);
+			border: 3px solid var(--ink);
+			border-radius: 18px;
+			box-shadow: 6px 6px 0 var(--ink);
+			padding: 1.5rem;
+			margin-bottom: 1.75rem;
+		}
+
+		/* Player card at the top */
+		.hero { background: var(--yellow); display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+		.hero img {
+			width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+			border: 4px solid var(--ink); background: var(--card);
+			transition: transform 0.2s;
+		}
+		.hero img:hover { transform: rotate(-6deg) scale(1.06); }
+		.tag {
+			display: inline-block; background: var(--ink); color: var(--yellow);
+			font-family: "Fredoka", sans-serif; padding: 0.15rem 0.8rem; border-radius: 99px;
+			margin-bottom: 0.5rem; font-size: 0.95rem;
+		}
+		.hero p { margin: 0.4rem 0 0; }
+
+		/* XP bars */
+		.stat { margin-bottom: 1rem; }
+		.stat-top { display: flex; justify-content: space-between; font-weight: 700; }
+		.bar { height: 18px; background: #f1eefc; border: 3px solid var(--ink); border-radius: 99px; overflow: hidden; }
+		.fill { height: 100%; width: var(--pct); border-right: 3px solid var(--ink); animation: grow 1.2s ease-out; }
+		.c1 { background: var(--pink); } .c2 { background: var(--blue); }
+		.c3 { background: var(--mint); } .c4 { background: var(--yellow); }
+		@keyframes grow { from { width: 0; } }
+
+		/* Project cards */
+		.project { border: 3px solid var(--ink); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: #faf9ff; }
+		.project h3 { font-family: "Fredoka", sans-serif; font-size: 1.25rem; margin: 0 0 0.25rem; }
+		.project p { margin: 0 0 0.6rem; }
+		.links a { margin-right: 1rem; }
+		.pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+		.pill { background: var(--yellow); border: 2px solid var(--ink); border-radius: 99px; padding: 0 0.7rem; font-size: 0.9rem; font-weight: 700; }
+
+		ul { margin: 0; padding-left: 1.25rem; }
+		li { margin-bottom: 0.5rem; }
+
+		/* Fun fact button */
+		button {
+			font-family: "Fredoka", sans-serif; font-size: 1.1rem; cursor: pointer;
+			background: var(--pink); color: var(--ink); border: 3px solid var(--ink);
+			border-radius: 12px; padding: 0.6rem 1.2rem; box-shadow: 4px 4px 0 var(--ink);
+		}
+		button:hover { background: var(--mint); }
+		button:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+		#fact { margin: 1rem 0 0; font-weight: 700; min-height: 3.2rem; }
+
+		footer { text-align: center; font-family: "Fredoka", sans-serif; }
+
+		@media (prefers-reduced-motion: reduce) {
+			.fill { animation: none; }
+			.hero img { transition: none; }
+		}
+	</style>
+</head>
+
+<body>
+<main>
+
+	<!-- PLAYER CARD: your photo must be in the same folder as this file -->
+	<header class="box hero">
+		<img src="my_picture.png" alt="Photo of John Michael A. Lascuña">
+		<div>
+			<span class="tag">Player 1</span>
+			<h1>John Michael A. Lascuña</h1>
+			<p>Class: IT Student (IT-255)</p>
+			<p>Base: Quezon City, Philippines</p>
+		</div>
+	</header>
+
+	<!-- ABOUT: rewrite this in your own words -->
+	<section class="box">
+		<h2>Character bio</h2>
+		<p>
+			Hi! I'm a beginner web developer who loves games and wants to build
+			the kind of apps and websites I use every day. This page is one of my
+			first projects, and yes, I made it myself.
+		</p>
+	</section>
+
+	<!-- STATS: change the numbers. --pct is how full the bar is. Be honest! -->
+	<section class="box">
+		<h2>Stats (XP so far)</h2>
+		<div class="stat">
+			<div class="stat-top"><span>HTML</span><span>Lv. 3</span></div>
+			<div class="bar"><div class="fill c1" style="--pct: 30%"></div></div>
+		</div>
+		<div class="stat">
+			<div class="stat-top"><span>CSS</span><span>Lv. 2</span></div>
+			<div class="bar"><div class="fill c2" style="--pct: 20%"></div></div>
+		</div>
+		<div class="stat">
+			<div class="stat-top"><span>Git and GitHub</span><span>Lv. 2</span></div>
+			<div class="bar"><div class="fill c3" style="--pct: 25%"></div></div>
+		</div>
+		<div class="stat">
+			<div class="stat-top"><span>Gaming</span><span>Lv. 9</span></div>
+			<div class="bar"><div class="fill c4" style="--pct: 90%"></div></div>
+		</div>
+	</section>
+
+	<!-- QUESTS: projects fill in here automatically. To add one, edit the
+	     "projects" list in the script at the bottom of this file. -->
+	<section class="box">
+		<h2>Quests completed</h2>
+		<div id="projects"></div>
+		<noscript><p>Turn on JavaScript to see my projects.</p></noscript>
+	</section>
+
+	<!-- INVENTORY -->
+	<section class="box">
+		<h2>Inventory</h2>
+		<ul>
+			<li>VS Code, my main weapon</li>
+			<li>Git, my save button</li>
+			<li>GitHub, where my saves live online</li>
+			<li>A browser with way too many tabs open</li>
+		</ul>
+	</section>
+
+	<!-- FUN FACTS: edit the list in the script at the bottom -->
+	<section class="box">
+		<h2>Secret fun facts</h2>
+		<button id="factBtn" type="button">Press for a fun fact</button>
+		<p id="fact" aria-live="polite">Waiting for you to press the button...</p>
+	</section>
+
+	<!-- CONTACT: delete the email line if you don't want it public -->
+	<section class="box">
+		<h2>Join my party</h2>
+		<ul>
+			<li>GitHub: <a href="https://github.com/lascunajohnmic-jpg">lascunajohnmic-jpg</a></li>
+			<li>Email: <a href="mailto:lascunajohnmic@gmail.com">lascunajohnmic@gmail.com</a></li>
+		</ul>
+	</section>
+
+	<footer>Level up in progress. Thanks for visiting!</footer>
+
+</main>
+
+<script>
+	// ============================================================
+	// ADD A NEW PROJECT: copy one block (from { to },) and paste it
+	// at the TOP of the list. Newest projects show first.
+	//   title:       the project name
+	//   description: one or two sentences about it
+	//   live:        link to the live site ("" if it has none)
+	//   code:        link to its GitHub repo ("" if it has none)
+	//   tags:        what you used, like ["HTML", "CSS", "JavaScript"]
+	// Keep every value in quotes, and keep the comma after each }
+	// ============================================================
+	var projects = [
+		{
+			title: "Fun profile page",
+			description: "The page you're reading right now, with XP bars and a fun fact button.",
+			live: "",
+			code: "",
+			tags: ["HTML", "CSS", "JavaScript"]
+		},
+		{
+			title: "My website",
+			description: "A practice site for trying new things.",
+			live: "https://lascunajohnmic-jpg.github.io/My-Website/",
+			code: "https://github.com/lascunajohnmic-jpg/My-Website",
+			tags: ["HTML"]
+		},
+		{
+			title: "Profile page",
+			description: "My first assignment, now live on the internet!",
+			live: "https://lascunajohnmic-jpg.github.io/My-Profile/profile.html",
+			code: "https://github.com/lascunajohnmic-jpg/My-Profile",
+			tags: ["HTML", "Git", "GitHub Pages"]
+		}
+	];
+
+	// You don't need to change anything below this line to add a project.
+	function addEl(parent, tag, text, className) {
+		var el = document.createElement(tag);
+		if (text) el.textContent = text;
+		if (className) el.className = className;
+		parent.appendChild(el);
+		return el;
+	}
+
+	var box = document.getElementById("projects");
+	projects.forEach(function (p) {
+		var card = addEl(box, "article", "", "project");
+		addEl(card, "h3", p.title);
+		addEl(card, "p", p.description);
+
+		if (p.tags && p.tags.length) {
+			var pills = addEl(card, "div", "", "pills");
+			p.tags.forEach(function (t) { addEl(pills, "span", t, "pill"); });
+		}
+
+		var links = addEl(card, "div", "", "links");
+		if (p.live) { var a = addEl(links, "a", "See it live"); a.href = p.live; }
+		if (p.code) { var b = addEl(links, "a", "View the code"); b.href = p.code; }
+	});
+
+	// Add or change facts here. Keep each one inside quotes, with a comma after it.
+	var facts = [
+		"I play The Division 2, and I got tired of frame drops.",
+		"My terminal once got stuck on '>' because I forgot one quote mark.",
+		"I pushed my very first website to GitHub, and it worked!",
+		"I once wondered if my website was lagging my game. It wasn't.",
+		"I'm learning to code one error message at a time."
+	];
+	var i = -1;
+	document.getElementById("factBtn").addEventListener("click", function () {
+		i = (i + 1) % facts.length;
+		document.getElementById("fact").textContent = facts[i];
+	});
+</script>
+</body>
+</html>
